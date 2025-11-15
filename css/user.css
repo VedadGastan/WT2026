@@ -87,6 +87,10 @@ body {
     margin-bottom: 1.5rem;
 }
 
+#tfa{
+    grid-template-columns: 1fr;
+}
+
 .form-label {
     font-weight: 500;
     padding-top: 0.5rem;

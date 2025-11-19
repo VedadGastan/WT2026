@@ -190,6 +190,30 @@ body {
     background-color: #4a2fd9;
 }
 
+@media (min-width: 900px) {
+    .form{
+        display: flex;
+        gap: 0.5rem;
+    }
+    .left{
+        width: 70%;
+        height: inherit;
+    }
+    .form-section{
+        margin-bottom: 0;
+    }
+    #security-section{
+        margin-bottom: 1rem;
+    }
+    .right{
+        width: 30%;
+    }
+    .form-group {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
+
 @media (max-width: 750px) {
     body {
         padding: 1rem;

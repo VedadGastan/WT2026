@@ -17,75 +17,83 @@
             <p class="form-subtitle">Upravljajte vašim korisničkim računom, sigurnosnim postavkama i notifikacijama</p>
             
             <form>
-                <section class="form-section" id="account-section">
-                    <h2 class="section-title">Podaci o korisničkom računu</h2>
-                    
-                    <div class="form-group">
-                        <label for="fullName" class="form-label">Ime i prezime</label>
-                        <input type="text" id="fullName" class="form-input" placeholder="John Doe">
+                <div class="form">
+                    <div class="left">
+                        <section class="form-section" id="account-section">
+                            <h2 class="section-title">Podaci o korisničkom računu</h2>
+                            
+                            <div class="form-group">
+                                <label for="fullName" class="form-label">Ime i prezime</label>
+                                <input type="text" id="fullName" class="form-input" placeholder="John Doe">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email adresa</label>
+                                <input type="email" id="email" class="form-input" placeholder="john.doe@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="itemsPerPage" class="form-label">Broj elemenata po stranici</label>
+                                <input type="number" id="itemsPerPage" class="form-input" min="1" max="100" placeholder="25" value="25">
+                            </div>
+                        </section>
+                    </div>
+                    <div class="right">
+                        <section class="form-section" id="security-section">
+                            <h2 class="section-title">Sigurnosne postavke</h2>
+                            
+                            <div class="form-group">
+                                <label for="password" class="form-label">Nova šifra</label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="password" class="form-input" placeholder="Nova šifra">
+                                    <p class="input-hint">Ostavite prazno za zadržavanje trenutne šifre</p>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group" id="tfa">
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="twoFA" class="form-checkbox">
+                                    <label for="twoFA" class="checkbox-label">Omogući Two-Factor Authentication (2FA)</label>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section class="form-section" id="notification-section">
+                            <h2 class="section-title">Notifikacije</h2>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Preferirani način komunikacije</label>
+                                <div class="radio-group">
+                                    <div class="radio-wrapper">
+                                        <input type="radio" id="emailRadio" name="contact" value="email" class="form-radio" checked>
+                                        <label for="emailRadio" class="radio-label">Email</label>
+                                    </div>
+                                    <div class="radio-wrapper">
+                                        <input type="radio" id="sms" name="contact" value="sms" class="form-radio">
+                                        <label for="sms" class="radio-label">SMS</label>
+                                    </div>
+                                    <div class="radio-wrapper">
+                                        <input type="radio" id="none" name="contact" value="none" class="form-radio">
+                                        <label for="none" class="radio-label">None</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="frequency" class="form-label">Notification frequency</label>
+                                <select id="frequency" class="form-select">
+                                    <option value="daily" selected>Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="never">Never</option>
+                                </select>
+                            </div>
+                        </section>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email adresa</label>
-                        <input type="email" id="email" class="form-input" placeholder="john.doe@example.com">
-                    </div>
                     
-                    <div class="form-group">
-                        <label for="itemsPerPage" class="form-label">Broj elemenata po stranici</label>
-                        <input type="number" id="itemsPerPage" class="form-input" min="1" max="100" placeholder="25" value="25">
-                    </div>
-                </section>
+                </div>
                 
-                <section class="form-section" id="security-section">
-                    <h2 class="section-title">Sigurnosne postavke</h2>
-                    
-                    <div class="form-group">
-                        <label for="password" class="form-label">Nova šifra</label>
-                        <div class="input-wrapper">
-                            <input type="password" id="password" class="form-input" placeholder="Nova šifra">
-                            <p class="input-hint">Ostavite prazno za zadržavanje trenutne šifre</p>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group" id="tfa">
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox" id="twoFA" class="form-checkbox">
-                            <label for="twoFA" class="checkbox-label">Omogući Two-Factor Authentication (2FA)</label>
-                        </div>
-                    </div>
-                </section>
-                
-                <section class="form-section" id="notification-section">
-                    <h2 class="section-title">Notifikacije</h2>
-                    
-                    <div class="form-group">
-                        <label class="form-label">Preferirani način komunikacije</label>
-                        <div class="radio-group">
-                            <div class="radio-wrapper">
-                                <input type="radio" id="emailRadio" name="contact" value="email" class="form-radio" checked>
-                                <label for="emailRadio" class="radio-label">Email</label>
-                            </div>
-                            <div class="radio-wrapper">
-                                <input type="radio" id="sms" name="contact" value="sms" class="form-radio">
-                                <label for="sms" class="radio-label">SMS</label>
-                            </div>
-                            <div class="radio-wrapper">
-                                <input type="radio" id="none" name="contact" value="none" class="form-radio">
-                                <label for="none" class="radio-label">None</label>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="frequency" class="form-label">Notification frequency</label>
-                        <select id="frequency" class="form-select">
-                            <option value="daily" selected>Daily</option>
-                            <option value="weekly">Weekly</option>
-                            <option value="monthly">Monthly</option>
-                            <option value="never">Never</option>
-                        </select>
-                    </div>
-                </section>
                 
                 <hr class="section-divider">
                 

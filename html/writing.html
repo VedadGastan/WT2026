@@ -33,45 +33,95 @@
         </div>
     </header>
     
+    <div id="poruke"></div>
+    
+    <div class="control-panel">
+        <button id="btnBrojRijeci" class="control-btn">Broj riječi</button>
+        <button id="btnUloge" class="control-btn">Uloge</button>
+        <button id="btnPogresnaUloga" class="control-btn">Pogrešna uloga</button>
+        <button id="btnBrojLinija" class="control-btn">Broj linija</button>
+        <button id="btnScenarijUloge" class="control-btn">Scenarij uloge</button>
+        <button id="btnGrupisiUloge" class="control-btn">Grupisi uloge</button>
+        <div style="border-left: 2px solid #e0e0e0; height: 30px; margin: 0 0.5rem;"></div>
+        <button id="btnBold" class="control-btn format-btn-style"><b>B</b></button>
+        <button id="btnItalic" class="control-btn format-btn-style"><i>I</i></button>
+        <button id="btnUnderline" class="control-btn format-btn-style"><u>U</u></button>
+    </div>
+    
     <div class="content-wrapper">
         <aside class="scene-sidebar">
             <h2 class="sidebar-title">Scenes <span class="scene-count">(3)</span></h2>
             
             <ul class="scene-list">
                 <li class="scene-item active">
-                    <div class="scene-title">1. INT. STARSHIP BRIDGE - NIGHT</div>
+                    <div class="scene-title">1. INT. COMMAND CENTER - NIGHT</div>
                     <div class="scene-pages">5/8</div>
                 </li>
                 <li class="scene-item">
-                    <div class="scene-title">2. EXT. ASTEROID FIELD - DAY</div>
+                    <div class="scene-title">2. EXT. NOVA STATION - DAY</div>
                     <div class="scene-pages">3/8</div>
                 </li>
                 <li class="scene-item">
-                    <div class="scene-title">3. INT. ENGINE ROOM - NIGHT</div>
+                    <div class="scene-title">3. INT. LABORATORY - NIGHT</div>
                     <div class="scene-pages">2/8</div>
                 </li>
             </ul>
         </aside>
         
         <main class="editor-area">
-            <div class="editor-paper">
-                <h2 class="scene-heading">INT. STARSHIP BRIDGE - NIGHT</h2>
-                
-                <p class="screenplay-text">
-                    The vast, grey SILENCE of the moon. Dust motes hang impossibly still in the weak light. 
-                    CAPTAIN KIRA (40s, sharp, tired) walks toward a ruined DOME, her footsteps crunching.
-                </p>
-                
-                <p class="screenplay-text">
-                    She pauses at the entrance. The airlock door hangs off its hinges. Beyond it: darkness.
-                </p>
-                
-                <p class="screenplay-text">
-                    She steps through the threshold. Her helmet light cuts through the gloom, 
-                    revealing overturned furniture, shattered screens, scattered papers.
-                </p>
+            <div class="editor-paper" id="divEditor" contenteditable="true">
+                INT. AURORA FACILITY - NIGHT
+                <br>
+                Lorem ipsum dolor sit amet consectetur adipiscing elit.
+                <br>
+                ALEXANDRA<br>
+                Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                <br>
+                BENJAMIN<br>
+                Ut enim ad minim veniam quis nostrud exercitation ullamco.
+                <br>
+                ALEXANDRA<br>
+                Laboris nisi ut aliquip ex ea commodo consequat.
+                <br>
+                (pause)<br>
+                Duis aute irure dolor in reprehenderit in voluptate velit.
+                <br>
+                BENJAMIN<br>
+                Esse cillum dolore eu fugiat nulla pariatur excepteur sint.
+                <br>
+                EXT. CELESTIAL PLAZA - DAY<br>
+                <br>
+                Sed ut perspiciatis unde omnis iste natus error sit voluptatem.
+                <br>
+                ALEXANDRA<br>
+                Accusantium doloremque laudantium totam rem aperiam eaque.
+                <br>
+                CATHERINE<br>
+                Ipsa quae ab illo inventore veritatis et quasi architecto.
+                <br>
+                ALEXANDRA<br>
+                Beatae vitae dicta sunt explicabo nemo enim ipsam voluptatem.
+                <br>
+                INT. ZENITH CHAMBER - NIGHT<br>
+                <br>
+                At vero eos et accusamus et iusto odio dignissim ducimus.
+                <br>
+                ALEXANDRA<br>
+                Qui blanditiis praesentium voluptatum deleniti atque corrupti.
+                <br>
+                (quietly)<br>
+                Quos dolores et quas molestias excepturi sint occaecati.
+                <br>
+                CATHERINE<br>
+                Cupiditate non provident similique sunt in culpa qui officia.
+                <br>
+                ALEXANDRA<br>
+                Deserunt mollitia animi id est laborum et dolorum fuga.
             </div>
         </main>
     </div>
+    
+    <script src="../js/EditorTeksta.js"></script>
+    <script src="../js/editor.js"></script>
 </body>
 </html>

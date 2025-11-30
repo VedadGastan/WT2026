@@ -178,6 +178,62 @@ body {
     margin-bottom: 1.5em;
 }
 
+.control-panel {
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.control-btn {
+    padding: 0.5rem 1rem;
+    background-color: #5B3FFF;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.control-btn:hover {
+    background-color: #4a2fd9;
+}
+
+.control-btn.format-btn-style {
+    background-color: #e8e8e8;
+    color: #333333;
+}
+
+.control-btn.format-btn-style:hover {
+    background-color: #d0d0d0;
+}
+
+#poruke {
+    display: none;
+    background-color: #E9EEFF;
+    color: #5B3FFF;
+    padding: 1rem 1.5rem;
+    margin: 0;
+    border-bottom: 2px solid #5B3FFF;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.editor-paper[contenteditable="true"] {
+    outline: none;
+    min-height: 400px;
+}
+
+.editor-paper[contenteditable="true"]:focus {
+    box-shadow: 0 0 0 2px #5B3FFF;
+}
+
 @media (max-width: 750px) {
     .header {
         flex-direction: column;

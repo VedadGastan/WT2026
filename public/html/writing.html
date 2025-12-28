@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScenarijPro - Pisanje</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/writing.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="projects.html" class="back-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 1-.5.5H3.707l3.147 3.146a.5.5 0 0 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L3.707 7.5H14.5A.5.5 0 0 1 15 8z"/>
+            </svg>
+            </a>
+
+            <h1 class="project-title">Ucitavanje...</h1>
+        </div>
+        
+        <div class="header-center">
+            <button class="format-btn">SCENA</button>
+            <button class="format-btn">AKCIJA</button>
+            <button class="format-btn">LIK</button>
+            <button class="format-btn">DIJALOG</button>
+        </div>
+        
+        <div class="header-right">
+            <button class="save-btn">SPASI</button>
+        </div>
+    </header>
+    
+    <div id="poruke"></div>
+    
+    <div class="control-panel">
+        <button id="btnBrojRijeci" class="control-btn">Broj rijeci</button>
+        <button id="btnUloge" class="control-btn">Uloge</button>
+        <button id="btnPogresnaUloga" class="control-btn">Pogresna uloga</button>
+        <button id="btnBrojLinija" class="control-btn">Broj linija</button>
+        <button id="btnScenarijUloge" class="control-btn">Scenarij uloge</button>
+        <button id="btnGrupisiUloge" class="control-btn">Grupisi uloge</button>
+        <div style="border-left: 2px solid #e0e0e0; height: 30px; margin: 0 0.5rem;"></div>
+        <button id="btnBold" class="control-btn format-btn-style"><b>B</b></button>
+        <button id="btnItalic" class="control-btn format-btn-style"><i>I</i></button>
+        <button id="btnUnderline" class="control-btn format-btn-style"><u>U</u></button>
+    </div>
+    
+    <div class="content-wrapper">
+        <aside class="scene-sidebar">
+            <h2 class="sidebar-title">Scenes <span class="scene-count">(0)</span></h2>
+            
+            <ul class="scene-list">
+                <li class="scene-item">
+                    <div class="scene-title">Ucitavanje...</div>
+                    <div class="scene-pages">--</div>
+                </li>
+            </ul>
+        </aside>
+        
+        <main class="editor-area">
+            <div class="editor-paper" id="divEditor" contenteditable="true">
+                Ucitavanje scenarija...
+            </div>
+        </main>
+    </div>
+    
+    <script src="../js/PoziviAjax.js"></script>
+    <script src="../js/EditorTeksta.js"></script>
+    <script src="../js/writing-integration.js"></script>
+    <script src="../js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScenarijPro - Projekti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/projects.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h1 class="app-title">ScenarijPro</h1>
+            <nav class="nav-menu">
+                <a href="projects.html" class="nav-item active">Projekti</a>
+                <a href="#" class="nav-item">Statistika</a>
+                <a href="user.html" class="nav-item">Postavke</a>
+            </nav>
+            <hr class="divider">
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <div class="user-info">
+                    <div class="user-name">Korisnik</div>
+                    <div class="user-status">Pro member</div>
+                </div>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Svi scenariji</h1>
+                <div class="header-actions">
+                    <input type="text" class="search-input" placeholder="Pretraga">
+                </div>
+            </header>
+            
+            <div class="projects-grid" id="projectsGrid">
+            </div>
+        </main>
+    </div>
+    <script src="../js/PoziviAjax.js"></script>
+    <script src="../js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "scenarioId": 1,
+    "type": "char_rename",
+    "oldName": "NAILA",
+    "newName": "IVONA",
+    "timestamp": 1766947483
+  },
+  {
+    "scenarioId": 1,
+    "type": "line_update",
+    "lineId": 5,
+    "nextLineId": 6,
+    "content": "IVONA",
+    "timestamp": 1766947488
+  },
+  {
+    "scenarioId": 1,
+    "type": "char_rename",
+    "oldName": "IVONA",
+    "newName": "MIRNA",
+    "timestamp": 1766947577
+  },
+  {
+    "scenarioId": 1,
+    "type": "line_update",
+    "lineId": 2,
+    "nextLineId": 3,
+    "content": "Kafić je poluprazan. MIRZA sjedi za stolom u uglu, nervozno lupkajući prstima po stolu. Dan je suncan.",
+    "timestamp": 1766947606
+  }
+]

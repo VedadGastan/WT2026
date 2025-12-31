@@ -73,6 +73,15 @@ function countWords(str) {
     return count;
 }
 
+function unlockAllForUser(userId) {
+    for (const [key, ownerId] of lineLocks.entries()) {
+        if (ownerId === userId) lineLocks.delete(key);
+    }
+    for (const [key, ownerId] of charLocks.entries()) {
+        if (ownerId === userId) charLocks.delete(key);
+    }
+}
+
 app.get('/api/scenarios', async (req, res) => {
     try {
         const files = await fs.readdir(SCENARIOS_DIR);
@@ -141,16 +150,20 @@ app.post('/api/scenarios/:scenarioId/lines/:lineId/lock', async (req, res) => {
     const userId = req.body.userId;
 
     try {
-        await fs.access(getScenarioPath(scenarioId));
-        const scenario = await readJsonFile(getScenarioPath(scenarioId));
+        const scenarioPath = getScenarioPath(scenarioId);
+        await fs.access(scenarioPath);
+        const scenario = await readJsonFile(scenarioPath);
         
-        if (!scenario.content.find(l => l.lineId === lineId)) {
+        const line = scenario.content.find(l => l.lineId === lineId);
+        if (!line) {
             return res.status(404).json({ message: "Linija ne postoji!" });
         }
 
-        const globalLockKey = [...lineLocks.entries()].find(([k, v]) => v === userId);
-        if (globalLockKey) {
-            lineLocks.delete(globalLockKey[0]);
+        unlockAllForUser(userId);
+
+        const charKey = `${scenarioId}:${line.text.trim()}`;
+        if (charLocks.has(charKey) && charLocks.get(charKey) !== userId) {
+            return res.status(409).json({ message: "Ime lika je zakljucano, ne mozete mijenjati ovu liniju!" });
         }
 
         const key = `${scenarioId}:${lineId}`;
@@ -282,18 +295,34 @@ app.post('/api/scenarios/:scenarioId/characters/lock', async (req, res) => {
     const charName = req.body.characterName;
 
     try {
-        await fs.access(getScenarioPath(scenarioId));
+        const scenarioPath = getScenarioPath(scenarioId);
+        await fs.access(scenarioPath);
+        const scenario = await readJsonFile(scenarioPath);
+
+        unlockAllForUser(userId);
+
+        const key = `${scenarioId}:${charName}`;
+        if (charLocks.has(key) && charLocks.get(key) !== userId) {
+            return res.status(409).json({ message: "Konflikt! Ime lika je vec zakljucano!" });
+        }
+
+        for (const [lockKey, lockUserId] of lineLocks.entries()) {
+            if (lockUserId === userId) continue; 
+            
+            const [sId, lId] = lockKey.split(':');
+            if (parseInt(sId) === scenarioId) {
+                const lockedLine = scenario.content.find(l => l.lineId === parseInt(lId));
+                if (lockedLine && lockedLine.text.trim() === charName) {
+                    return res.status(409).json({ message: "Konflikt! Linija sa ovim likom je vec zakljucana!" });
+                }
+            }
+        }
+
+        charLocks.set(key, userId);
+        res.json({ message: "Ime lika je uspjesno zakljucano!" });
     } catch {
         return res.status(404).json({ message: "Scenario ne postoji!" });
     }
-
-    const key = `${scenarioId}:${charName}`;
-    if (charLocks.has(key)) {
-        return res.status(409).json({ message: "Konflikt! Ime lika je vec zakljucano!" });
-    }
-
-    charLocks.set(key, userId);
-    res.json({ message: "Ime lika je uspjesno zakljucano!" });
 });
 
 app.post('/api/scenarios/:scenarioId/characters/update', async (req, res) => {

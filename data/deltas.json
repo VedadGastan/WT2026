@@ -28,5 +28,35 @@
     "nextLineId": 3,
     "content": "Kafić je poluprazan. MIRZA sjedi za stolom u uglu, nervozno lupkajući prstima po stolu. Dan je suncan.",
     "timestamp": 1766947606
+  },
+  {
+    "scenarioId": 1,
+    "type": "line_update",
+    "lineId": 3,
+    "nextLineId": 4,
+    "content": "MIRZA",
+    "timestamp": 1767173219
+  },
+  {
+    "scenarioId": 1,
+    "type": "char_rename",
+    "oldName": "MIRZA",
+    "newName": "HALID",
+    "timestamp": 1767175926
+  },
+  {
+    "scenarioId": 1,
+    "type": "line_update",
+    "lineId": 3,
+    "nextLineId": 4,
+    "content": "MIRNES",
+    "timestamp": 1767175945
+  },
+  {
+    "scenarioId": 1,
+    "type": "char_rename",
+    "oldName": "MIRNES",
+    "newName": "HALID",
+    "timestamp": 1767176169
   }
 ]

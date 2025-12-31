@@ -106,7 +106,7 @@ function handleLineClick(event) {
             lineDiv.focus();
             showMessage('Linija zaključana. Možete uređivati.', 'success');
         } else if (status === 409) {
-            showMessage('Linija je već zaključana od strane drugog korisnika!', 'error');
+            showMessage(data.message, 'error');
         }
     });
 }
@@ -158,6 +158,15 @@ function handleCharacterRename() {
     
     PoziviAjax.lockCharacter(SCENARIO_ID, oldName, USER_ID, function(status, data) {
         if (status === 200) {
+            if (currentLockedLine !== null) {
+                const lockedDiv = document.querySelector(`[data-line-id="${currentLockedLine}"]`);
+                if (lockedDiv) {
+                    lockedDiv.classList.remove('locked-by-me');
+                    lockedDiv.contentEditable = 'false';
+                }
+                currentLockedLine = null;
+            }
+
             const newName = prompt('Unesite novo ime:');
             if (newName) {
                 PoziviAjax.updateCharacter(SCENARIO_ID, USER_ID, oldName, newName, function(s, d) {
@@ -168,6 +177,8 @@ function handleCharacterRename() {
                         }, 500);
                     }
                 });
+            } else {
+                PoziviAjax.updateCharacter(SCENARIO_ID, USER_ID, oldName, oldName, function() {});
             }
         } else {
             showMessage(data.message || 'Greška pri zaključavanju lika', 'error');

@@ -1,86 +1,36 @@
 {
   "id": 1,
-  "title": "Tekst 1",
+  "title": "Potraga za izgubljenim ključem",
   "content": [
     {
       "lineId": 1,
       "nextLineId": 2,
-      "text": "INT. KAFIC ZADAN - DAY"
+      "text": "NARATOR: Sunce je polako zalazilo nad starim gradom."
     },
     {
       "lineId": 2,
       "nextLineId": 3,
-      "text": "Kafić je poluprazan. MIRZA sjedi za stolom u uglu, nervozno lupkajući prstima po stolu. Dan je suncan."
+      "text": "ALICE: Jesi li siguran da je ključ ostao u biblioteci?"
     },
     {
       "lineId": 3,
       "nextLineId": 4,
-      "text": "HALID"
+      "text": "BOB: To je posljednje mjesto gdje sam ga vidio prije nego što je pala noć."
     },
     {
       "lineId": 4,
-      "nextLineId": 15,
-      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum in nulla ultrices, gravida orci ac, viverra nisi. Nullam laoreet magna"
+      "nextLineId": 5,
+      "text": "ALICE: Moramo požuriti prije nego što čuvar zaključa glavna vrata."
     },
     {
       "lineId": 5,
       "nextLineId": 6,
-      "text": "MIRNA"
+      "text": "BOB: Čekaj, čuješ li taj zvuk iza polica?"
     },
     {
       "lineId": 6,
-      "nextLineId": 7,
-      "text": "(sjeda nasuprot njega)"
-    },
-    {
-      "lineId": 7,
-      "nextLineId": 8,
-      "text": "Saobraćaj je bio užasan. A i trebala mi je vječnost da pronađem ključeve koje sam izgubila."
-    },
-    {
-      "lineId": 8,
-      "nextLineId": 9,
-      "text": "HALID"
-    },
-    {
-      "lineId": 9,
-      "nextLineId": 10,
-      "text": "Znaš da nemamo puno vremena. Ako nas vide zajedno ovdje, halo plan koji smo gradili mjesecima će propasti u sekundi."
-    },
-    {
-      "lineId": 10,
-      "nextLineId": 11,
-      "text": "MIRNA"
-    },
-    {
-      "lineId": 11,
-      "nextLineId": 12,
-      "text": "Sve je pod kontrolom. Niko me nije pratio. Jesi li donio kovertu sa dokumentima?"
-    },
-    {
-      "lineId": 12,
-      "nextLineId": 13,
-      "text": "Mirza poseže u torbu i izvlači debelu žutu kovertu. Pruža je preko stola polako."
-    },
-    {
-      "lineId": 13,
-      "nextLineId": 14,
-      "text": "HALID"
-    },
-    {
-      "lineId": 14,
       "nextLineId": null,
-      "text": "Ovdje je sve. Imena, datumi i dokazi o transakcijama koje su pokušali sakriti od javnosti prošle godine."
-    },
-    {
-      "lineId": 15,
-      "nextLineId": 16,
-      "text": "eu lorem vestibulum, id laoreet neque ullamcorper. Integer mauris felis, pulvinar at eleifend sit amet, ultrices non mi. Vivamus aliquam"
-    },
-    {
-      "lineId": 16,
-      "nextLineId": 5,
-      "text": "elit eget dui vulputate non."
+      "text": "NARATOR: Iz sjene se polako pojavila nepoznata figura."
     }
   ]
 }

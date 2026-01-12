@@ -1,0 +1,5 @@
+Pokrenuto bez izmjena.
+
+Zbog drugacijeg definisanja uloga u testovima nego sto je to bilo u spirali2, jedan od testova pada, ali je jalo lako moze prepravit zamjenom 2 linije koda na liniji 348:
+if (line.text.startsWith(oldName + ":")) {
+    line.text = line.text.replace(oldName + ":", newName + ":");

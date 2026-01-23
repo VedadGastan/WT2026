@@ -1,58 +1,247 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const fs = require('fs').promises;
-const path = require('path');
+const { Sequelize, DataTypes } = require('sequelize');
 const app = express();
 const PORT = 3000;
 
 app.use(express.static('public'));
 app.use(bodyParser.json());
 
-const DATA_DIR = path.join(__dirname, 'data');
-const SCENARIOS_DIR = path.join(DATA_DIR, 'scenarios');
-const DELTAS_FILE = path.join(DATA_DIR, 'deltas.json');
+const sequelize = new Sequelize('wt26', 'root', 'password', {
+    host: 'localhost',
+    dialect: 'mysql',
+    logging: false
+});
+
+const Scenario = sequelize.define('Scenario', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    title: {
+        type: DataTypes.STRING,
+        allowNull: false
+    }
+}, {
+    timestamps: false,
+    freezeTableName: true
+});
+
+const Line = sequelize.define('Line', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    lineId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    text: {
+        type: DataTypes.TEXT,
+        allowNull: false
+    },
+    nextLineId: {
+        type: DataTypes.INTEGER,
+        allowNull: true
+    },
+    scenarioId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    }
+}, {
+    timestamps: false,
+    freezeTableName: true
+});
+
+const Delta = sequelize.define('Delta', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    scenarioId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    type: {
+        type: DataTypes.STRING,
+        allowNull: false
+    },
+    lineId: {
+        type: DataTypes.INTEGER,
+        allowNull: true
+    },
+    nextLineId: {
+        type: DataTypes.INTEGER,
+        allowNull: true
+    },
+    content: {
+        type: DataTypes.TEXT,
+        allowNull: true
+    },
+    oldName: {
+        type: DataTypes.STRING,
+        allowNull: true
+    },
+    newName: {
+        type: DataTypes.STRING,
+        allowNull: true
+    },
+    timestamp: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    }
+}, {
+    timestamps: false,
+    freezeTableName: true
+});
+
+const Checkpoint = sequelize.define('Checkpoint', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true
+    },
+    scenarioId: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    },
+    timestamp: {
+        type: DataTypes.INTEGER,
+        allowNull: false
+    }
+}, {
+    timestamps: false,
+    freezeTableName: true
+});
+
+Scenario.hasMany(Line, { foreignKey: 'scenarioId' });
+Line.belongsTo(Scenario, { foreignKey: 'scenarioId' });
+
+Scenario.hasMany(Delta, { foreignKey: 'scenarioId' });
+Delta.belongsTo(Scenario, { foreignKey: 'scenarioId' });
+
+Scenario.hasMany(Checkpoint, { foreignKey: 'scenarioId' });
+Checkpoint.belongsTo(Scenario, { foreignKey: 'scenarioId' });
 
 const lineLocks = new Map();
 const charLocks = new Map();
 
-async function initializeDirectories() {
-    try {
-        await fs.access(DATA_DIR);
-    } catch {
-        await fs.mkdir(DATA_DIR);
-    }
+async function initializeDatabase() {
+    await sequelize.sync({ force: true });
+    //await seedInitialData();
+}
+
+async function seedInitialData() {
+    console.log('Seeding database...');
     
-    try {
-        await fs.access(SCENARIOS_DIR);
-    } catch {
-        await fs.mkdir(SCENARIOS_DIR);
-    }
-    
-    try {
-        await fs.access(DELTAS_FILE);
-    } catch {
-        await fs.writeFile(DELTAS_FILE, '[]');
-    }
+    const scenario1 = await Scenario.create({
+        title: "Potraga za izgubljenim ključem"
+    });
+
+    await Line.bulkCreate([
+        {
+            lineId: 1,
+            nextLineId: 2,
+            text: "NARATOR: Sunce je polako zalazilo nad starim gradom.",
+            scenarioId: scenario1.id
+        },
+        {
+            lineId: 2,
+            nextLineId: 3,
+            text: "ALICE: Jesi li siguran da je ključ ostao u biblioteci?",
+            scenarioId: scenario1.id
+        },
+        {
+            lineId: 3,
+            nextLineId: 4,
+            text: "BOB: To je posljednje mjesto gdje sam ga vidio prije nego što je pala noć.",
+            scenarioId: scenario1.id
+        },
+        {
+            lineId: 4,
+            nextLineId: 5,
+            text: "ALICE: Moramo požuriti prije nego što čuvar zaključa glavna vrata.",
+            scenarioId: scenario1.id
+        },
+        {
+            lineId: 5,
+            nextLineId: 6,
+            text: "BOB: Čekaj, čuješ li taj zvuk iza polica?",
+            scenarioId: scenario1.id
+        },
+        {
+            lineId: 6,
+            nextLineId: null,
+            text: "NARATOR: Iz sjene se polako pojavila nepoznata figura.",
+            scenarioId: scenario1.id
+        }
+    ]);
+
+    await Delta.bulkCreate([
+        {
+            scenarioId: scenario1.id,
+            type: "line_update",
+            lineId: 1,
+            nextLineId: 2,
+            content: "NARATOR: Sunce je polako zalazilo nad starim gradom.",
+            timestamp: 1736520000
+        },
+        {
+            scenarioId: scenario1.id,
+            type: "line_update",
+            lineId: 2,
+            nextLineId: 3,
+            content: "ALICE: Jesi li siguran da je ključ ostao u biblioteci?",
+            timestamp: 1736520010
+        },
+        {
+            scenarioId: scenario1.id,
+            type: "line_update",
+            lineId: 3,
+            nextLineId: 4,
+            content: "BOB: To je posljednje mjesto gdje sam ga vidio prije nego što je pala noć.",
+            timestamp: 1736520020
+        },
+        {
+            scenarioId: scenario1.id,
+            type: "line_update",
+            lineId: 4,
+            nextLineId: 5,
+            content: "ALICE: Moramo požuriti prije nego što čuvar zaključa glavna vrata.",
+            timestamp: 1736520030
+        },
+        {
+            scenarioId: scenario1.id,
+            type: "line_update",
+            lineId: 5,
+            nextLineId: 6,
+            content: "BOB: Čekaj, čuješ li taj zvuk iza polica?",
+            timestamp: 1736520040
+        },
+        {
+            scenarioId: scenario1.id,
+            type: "line_update",
+            lineId: 6,
+            nextLineId: null,
+            content: "NARATOR: Iz sjene se polako pojavila nepoznata figura.",
+            timestamp: 1736520050
+        },
+        {
+            scenarioId: scenario1.id,
+            type: "char_rename",
+            oldName: "BOB",
+            newName: "ROBERT",
+            timestamp: 1736520100
+        }
+    ]);
+
+    console.log('Database seeded successfully!');
 }
 
-initializeDirectories();
-
-async function readJsonFile(filePath, defaultValue) {
-    try {
-        const data = await fs.readFile(filePath, 'utf8');
-        return JSON.parse(data);
-    } catch (err) {
-        return defaultValue;
-    }
-}
-
-async function writeJsonFile(filePath, data) {
-    await fs.writeFile(filePath, JSON.stringify(data, null, 2));
-}
-
-function getScenarioPath(id) {
-    return path.join(SCENARIOS_DIR, `scenario-${id}.json`);
-}
+initializeDatabase();
 
 function countWords(str) {
     if (!str) return 0;
@@ -84,19 +273,9 @@ function unlockAllForUser(userId) {
 
 app.get('/api/scenarios', async (req, res) => {
     try {
-        const files = await fs.readdir(SCENARIOS_DIR);
-        const scenarios = [];
-        for (const f of files) {
-            if (f.startsWith('scenario-') && f.endsWith('.json')) {
-                const content = await readJsonFile(path.join(SCENARIOS_DIR, f), null);
-                if (content) {
-                    scenarios.push({
-                        id: content.id,
-                        title: content.title
-                    });
-                }
-            }
-        }
+        const scenarios = await Scenario.findAll({
+            attributes: ['id', 'title']
+        });
         res.json(scenarios);
     } catch (err) {
         res.status(500).json({ message: "Greska pri dobavljanju scenarija!" });
@@ -105,28 +284,24 @@ app.get('/api/scenarios', async (req, res) => {
 
 app.post('/api/scenarios', async (req, res) => {
     try {
-        const files = await fs.readdir(SCENARIOS_DIR);
-        let maxId = 0;
-        files.forEach(f => {
-            const match = f.match(/scenario-(\d+)\.json/);
-            if (match) {
-                const num = parseInt(match[1]);
-                if (num > maxId) maxId = num;
-            }
-        });
-        const newId = maxId + 1;
         const title = req.body.title || "Neimenovani scenarij";
         
-        const newScenario = {
-            id: newId,
-            title: title,
+        const newScenario = await Scenario.create({ title });
+        
+        await Line.create({
+            lineId: 1,
+            nextLineId: null,
+            text: "",
+            scenarioId: newScenario.id
+        });
+        
+        res.json({
+            id: newScenario.id,
+            title: newScenario.title,
             content: [
                 { lineId: 1, nextLineId: null, text: "" }
             ]
-        };
-        
-        await writeJsonFile(getScenarioPath(newId), newScenario);
-        res.json(newScenario);
+        });
     } catch (err) {
         res.status(500).json({ message: "Greska pri kreiranju scenarija!" });
     }
@@ -134,12 +309,23 @@ app.post('/api/scenarios', async (req, res) => {
 
 app.get('/api/scenarios/:id', async (req, res) => {
     const id = parseInt(req.params.id);
-    const filePath = getScenarioPath(id);
     try {
-        await fs.access(filePath);
-        const scenario = await readJsonFile(filePath);
-        res.json(scenario);
-    } catch {
+        const scenario = await Scenario.findByPk(id);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
+        
+        const lines = await Line.findAll({
+            where: { scenarioId: id },
+            attributes: ['lineId', 'nextLineId', 'text']
+        });
+        
+        res.json({
+            id: scenario.id,
+            title: scenario.title,
+            content: lines
+        });
+    } catch (err) {
         res.status(404).json({ message: "Scenario ne postoji!" });
     }
 });
@@ -150,20 +336,28 @@ app.post('/api/scenarios/:scenarioId/lines/:lineId/lock', async (req, res) => {
     const userId = req.body.userId;
 
     try {
-        const scenarioPath = getScenarioPath(scenarioId);
-        await fs.access(scenarioPath);
-        const scenario = await readJsonFile(scenarioPath);
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
         
-        const line = scenario.content.find(l => l.lineId === lineId);
+        const line = await Line.findOne({
+            where: { scenarioId, lineId }
+        });
+        
         if (!line) {
             return res.status(404).json({ message: "Linija ne postoji!" });
         }
 
         unlockAllForUser(userId);
 
-        const charKey = `${scenarioId}:${line.text.trim()}`;
-        if (charLocks.has(charKey) && charLocks.get(charKey) !== userId) {
-            return res.status(409).json({ message: "Ime lika je zakljucano, ne mozete mijenjati ovu liniju!" });
+        for (const [charKey, charUserId] of charLocks.entries()) {
+            if (charUserId === userId) continue;
+            
+            const [cScenarioId, charName] = charKey.split(':');
+            if (parseInt(cScenarioId) === scenarioId && line.text.includes(charName)) {
+                return res.status(409).json({ message: "Ime lika je zakljucano, ne mozete mijenjati ovu liniju!" });
+            }
         }
 
         const key = `${scenarioId}:${lineId}`;
@@ -173,7 +367,7 @@ app.post('/api/scenarios/:scenarioId/lines/:lineId/lock', async (req, res) => {
 
         lineLocks.set(key, userId);
         res.json({ message: "Linija je uspjesno zakljucana!" });
-    } catch {
+    } catch (err) {
         return res.status(404).json({ message: "Scenario ne postoji!" });
     }
 });
@@ -189,14 +383,16 @@ app.put('/api/scenarios/:scenarioId/lines/:lineId', async (req, res) => {
     }
 
     try {
-        const scenarioPath = getScenarioPath(scenarioId);
-        
-        await fs.access(scenarioPath);
-        
-        const scenario = await readJsonFile(scenarioPath);
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
 
-        const lineIndex = scenario.content.findIndex(l => l.lineId === lineId);
-        if (lineIndex === -1) {
+        const line = await Line.findOne({
+            where: { scenarioId, lineId }
+        });
+
+        if (!line) {
             return res.status(404).json({ message: "Linija ne postoji!" });
         }
 
@@ -208,8 +404,15 @@ app.put('/api/scenarios/:scenarioId/lines/:lineId', async (req, res) => {
             return res.status(409).json({ message: "Linija je vec zakljucana!" });
         }
 
+        const allLines = await Line.findAll({
+            where: { scenarioId },
+            attributes: ['lineId']
+        });
+        
         let maxLineId = 0;
-        scenario.content.forEach(l => { if (l.lineId > maxLineId) maxLineId = l.lineId; });
+        allLines.forEach(l => { 
+            if (l.lineId > maxLineId) maxLineId = l.lineId; 
+        });
 
         const processedLines = [];
         newTextArray.forEach(textSegment => {
@@ -246,41 +449,37 @@ app.put('/api/scenarios/:scenarioId/lines/:lineId', async (req, res) => {
             }
         });
 
-        const originalNextId = scenario.content[lineIndex].nextLineId;
+        const originalNextId = line.nextLineId;
         
-        scenario.content[lineIndex].text = processedLines[0];
-        let previousLine = scenario.content[lineIndex];
+        await line.update({ text: processedLines[0] });
+        let previousLine = line;
 
         for (let i = 1; i < processedLines.length; i++) {
             maxLineId++;
-            const newLine = {
+            const newLine = await Line.create({
                 lineId: maxLineId,
                 nextLineId: null,
-                text: processedLines[i]
-            };
-            scenario.content.push(newLine);
+                text: processedLines[i],
+                scenarioId: scenarioId
+            });
             
-            previousLine.nextLineId = maxLineId;
+            await previousLine.update({ nextLineId: maxLineId });
             previousLine = newLine;
         }
         
-        previousLine.nextLineId = originalNextId;
+        await previousLine.update({ nextLineId: originalNextId });
 
-        await writeJsonFile(scenarioPath, scenario);
-        
         lineLocks.delete(key);
 
         const timestamp = Math.floor(Date.now() / 1000);
-        const deltas = await readJsonFile(DELTAS_FILE, []);
-        deltas.push({
+        await Delta.create({
             scenarioId: scenarioId,
             type: "line_update",
             lineId: lineId,
-            nextLineId: scenario.content[lineIndex].nextLineId,
+            nextLineId: previousLine.nextLineId,
             content: processedLines[0],
             timestamp: timestamp
         });
-        await writeJsonFile(DELTAS_FILE, deltas);
 
         res.json({ message: "Linija je uspjesno azurirana!" });
 
@@ -295,9 +494,10 @@ app.post('/api/scenarios/:scenarioId/characters/lock', async (req, res) => {
     const charName = req.body.characterName;
 
     try {
-        const scenarioPath = getScenarioPath(scenarioId);
-        await fs.access(scenarioPath);
-        const scenario = await readJsonFile(scenarioPath);
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
 
         unlockAllForUser(userId);
 
@@ -306,13 +506,17 @@ app.post('/api/scenarios/:scenarioId/characters/lock', async (req, res) => {
             return res.status(409).json({ message: "Konflikt! Ime lika je vec zakljucano!" });
         }
 
+        const lines = await Line.findAll({
+            where: { scenarioId }
+        });
+
         for (const [lockKey, lockUserId] of lineLocks.entries()) {
             if (lockUserId === userId) continue; 
             
             const [sId, lId] = lockKey.split(':');
             if (parseInt(sId) === scenarioId) {
-                const lockedLine = scenario.content.find(l => l.lineId === parseInt(lId));
-                if (lockedLine && lockedLine.text.trim() === charName) {
+                const lockedLine = lines.find(l => l.lineId === parseInt(lId));
+                if (lockedLine && lockedLine.text.includes(charName)) {
                     return res.status(409).json({ message: "Konflikt! Linija sa ovim likom je vec zakljucana!" });
                 }
             }
@@ -320,7 +524,7 @@ app.post('/api/scenarios/:scenarioId/characters/lock', async (req, res) => {
 
         charLocks.set(key, userId);
         res.json({ message: "Ime lika je uspjesno zakljucano!" });
-    } catch {
+    } catch (err) {
         return res.status(404).json({ message: "Scenario ne postoji!" });
     }
 });
@@ -332,8 +536,11 @@ app.post('/api/scenarios/:scenarioId/characters/update', async (req, res) => {
     const newName = req.body.newName;
 
     try {
-        await fs.access(getScenarioPath(scenarioId));
-    } catch {
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
+    } catch (err) {
         return res.status(404).json({ message: "Scenario ne postoji!" });
     }
 
@@ -342,29 +549,27 @@ app.post('/api/scenarios/:scenarioId/characters/update', async (req, res) => {
         return res.status(400).json({ message: "Lik nije zakljucan ili ga je neko drugi zakljucao!" });
     }
 
-    const scenario = await readJsonFile(getScenarioPath(scenarioId));
-    
-    scenario.content.forEach(line => {
-        if (line.text === oldName) {
-            line.text = newName;
-        }
+    const lines = await Line.findAll({
+        where: { scenarioId }
     });
+    
+    for (const line of lines) {
+        if (line.text.includes(oldName)) {
+            const updatedText = line.text.split(oldName).join(newName);
+            await line.update({ text: updatedText });
+        }
+    }
 
-    await writeJsonFile(getScenarioPath(scenarioId), scenario);
     charLocks.delete(key);
 
     const timestamp = Math.floor(Date.now() / 1000);
-    const deltas = await readJsonFile(DELTAS_FILE, []);
-    
-    deltas.push({
+    await Delta.create({
         scenarioId: scenarioId,
         type: "char_rename",
         oldName: oldName,
         newName: newName,
         timestamp: timestamp
     });
-    
-    await writeJsonFile(DELTAS_FILE, deltas);
 
     res.json({ message: "Ime lika je uspjesno promijenjeno!" });
 });
@@ -374,18 +579,129 @@ app.get('/api/scenarios/:scenarioId/deltas', async (req, res) => {
     const since = parseInt(req.query.since) || 0;
 
     try {
-        await fs.access(getScenarioPath(scenarioId));
-    } catch {
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
+    } catch (err) {
         return res.status(404).json({ message: "Scenario ne postoji!" });
     }
 
-    const allDeltas = await readJsonFile(DELTAS_FILE, []);
-    const relevantDeltas = allDeltas.filter(d => d.scenarioId === scenarioId && d.timestamp > since);
-    relevantDeltas.sort((a, b) => a.timestamp - b.timestamp);
+    const deltas = await Delta.findAll({
+        where: { 
+            scenarioId: scenarioId
+        },
+        order: [['timestamp', 'ASC']]
+    });
+    
+    const relevantDeltas = deltas.filter(d => d.timestamp > since);
     
     res.json({ deltas: relevantDeltas });
 });
 
+app.post('/api/scenarios/:scenarioId/checkpoint', async (req, res) => {
+    const scenarioId = parseInt(req.params.scenarioId);
+    
+    try {
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
+        
+        const timestamp = Math.floor(Date.now() / 1000);
+        await Checkpoint.create({
+            scenarioId: scenarioId,
+            timestamp: timestamp
+        });
+        
+        res.json({ message: "Checkpoint je uspjesno kreiran!" });
+    } catch (err) {
+        res.status(500).json({ message: "Greska pri kreiranju checkpointa!" });
+    }
+});
+
+app.get('/api/scenarios/:scenarioId/checkpoints', async (req, res) => {
+    const scenarioId = parseInt(req.params.scenarioId);
+    
+    try {
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
+        
+        const checkpoints = await Checkpoint.findAll({
+            where: { scenarioId: scenarioId },
+            attributes: ['id', 'timestamp'],
+            order: [['timestamp', 'ASC']]
+        });
+        
+        res.json(checkpoints);
+    } catch (err) {
+        res.status(500).json({ message: "Greska pri dobavljanju checkpointa!" });
+    }
+});
+
+app.get('/api/scenarios/:scenarioId/restore/:checkpointId', async (req, res) => {
+    const scenarioId = parseInt(req.params.scenarioId);
+    const checkpointId = parseInt(req.params.checkpointId);
+    
+    try {
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario) {
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+        }
+        
+        const checkpoint = await Checkpoint.findByPk(checkpointId);
+        if (!checkpoint || checkpoint.scenarioId !== scenarioId) {
+            return res.status(404).json({ message: "Checkpoint ne postoji!" });
+        }
+        
+        const initialLines = await Line.findAll({
+            where: { scenarioId: scenarioId },
+            attributes: ['lineId', 'nextLineId', 'text']
+        });
+        
+        let content = initialLines.map(line => ({
+            lineId: line.lineId,
+            nextLineId: line.nextLineId,
+            text: ""
+        }));
+        
+        const deltas = await Delta.findAll({
+            where: { 
+                scenarioId: scenarioId
+            },
+            order: [['timestamp', 'ASC']]
+        });
+        
+        const relevantDeltas = deltas.filter(d => d.timestamp <= checkpoint.timestamp);
+        
+        for (const delta of relevantDeltas) {
+            if (delta.type === "line_update") {
+                const lineIndex = content.findIndex(l => l.lineId === delta.lineId);
+                if (lineIndex !== -1) {
+                    content[lineIndex].text = delta.content;
+                    content[lineIndex].nextLineId = delta.nextLineId;
+                }
+            } else if (delta.type === "char_rename") {
+                for (const line of content) {
+                    if (line.text === delta.oldName) {
+                        line.text = delta.newName;
+                    }
+                }
+            }
+        }
+        
+        res.json({
+            id: scenario.id,
+            title: scenario.title,
+            content: content
+        });
+    } catch (err) {
+        res.status(500).json({ message: "Greska pri restore-u!" });
+    }
+});
+
 app.listen(PORT, () => {
-    console.log(`Server pokrenut, pocetna stranica na http://localhost:${PORT}/html/projects.html`);
+    console.log(`http://localhost:${PORT}/html/projects.html`);
 });

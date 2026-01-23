@@ -53,20 +53,5 @@
     "oldName": "BOB",
     "newName": "ROBERT",
     "timestamp": 1736520100
-  },
-  {
-    "scenarioId": 1,
-    "type": "line_update",
-    "lineId": 3,
-    "nextLineId": 13,
-    "content": "riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ riječ",
-    "timestamp": 1768391470
-  },
-  {
-    "scenarioId": 1,
-    "type": "char_rename",
-    "oldName": "ALICE",
-    "newName": "ALICIA",
-    "timestamp": 1768391470
   }
 ]

@@ -685,8 +685,8 @@ app.get('/api/scenarios/:scenarioId/restore/:checkpointId', async (req, res) => 
                 }
             } else if (delta.type === "char_rename") {
                 for (const line of content) {
-                    if (line.text === delta.oldName) {
-                        line.text = delta.newName;
+                    if (line.text && line.text.includes(delta.oldName)) {
+                        line.text = line.text.split(delta.oldName).join(delta.newName);
                     }
                 }
             }

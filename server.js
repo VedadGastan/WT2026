@@ -8,7 +8,7 @@ app.use(express.static('public'));
 app.use(bodyParser.json());
 
 const sequelize = new Sequelize('wt26', 'root', 'password', {
-    host: 'localhost',
+    host: 'mysql-db',
     dialect: 'mysql',
     logging: false
 });
